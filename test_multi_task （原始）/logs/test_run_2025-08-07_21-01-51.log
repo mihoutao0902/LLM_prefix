@@ -1,0 +1,1323 @@
+2025-08-07 21:01:51,652 - INFO - 成功加载 'multi_follow_test.xlsx'，共 21 条测试用例。
+2025-08-07 21:01:51,652 - INFO - 
+#################### 开始执行测试用例 1 ####################
+2025-08-07 21:01:51,653 - INFO - ==================================================
+2025-08-07 21:01:51,653 - INFO - 发送请求到: http://192.168.1.102:45675/user-intent/unified-stream
+2025-08-07 21:01:51,653 - INFO - Payload:
+{
+  "user_input": "我要明天早上八点去晨跑，另外把下周五的晚餐提醒改成午餐。"
+}
+2025-08-07 21:01:51,653 - INFO - --------------------------------------------------
+2025-08-07 21:01:51,669 - INFO - 开始接收SSE流式响应:
+2025-08-07 21:01:53,876 - INFO -   [RAW] event: intent
+2025-08-07 21:01:53,877 - INFO -   [PARSED & PRETTY] {
+  "code": 0,
+  "message": "success",
+  "data": {
+    "current_beijing_time": "2025-08-07 21:01:53 Thursday",
+    "parameter": {
+      "history": [
+        "我要明天早上八点去晨跑"
+      ],
+      "chosen_sub_task": 0,
+      "finished_sub_task": -1,
+      "intent_params": {
+        "intents": [
+          {
+            "USER_REMINDER_REQUEST": {
+              "sub_task": "我要明天早上八点去晨跑",
+              "behavior": "晨跑",
+              "reminder_time_range": "2025-08-08 08:00:00 to 2025-08-08 08:00:59",
+              "start_time": "2025-08-08 08:00:00",
+              "end_time": "2025-08-08 08:00:59"
+            }
+          },
+          {
+            "USER_REMINDER_MODIFY": {
+              "sub_task": "把下周五的晚餐提醒改成午餐",
+              "ori_behavior": "晚餐",
+              "ori_time_range": "2025-08-15 00:00:00 to 2025-08-15 23:59:59",
+              "ori_start_time": "2025-08-15 00:00:00",
+              "ori_end_time": "2025-08-15 23:59:59"
+            }
+          }
+        ],
+        "is_follow_up": false,
+        "reason": "当前输入包含了两个独立的、全新的指令：一个创建提醒，一个修改日程。",
+        "relationship_type": "NOT_FOLLOW_UP"
+      },
+      "sub_tasks": [
+        {
+          "sub_task": "我要明天早上八点去晨跑",
+          "intents": [
+            "USER_REMINDER_REQUEST"
+          ],
+          "parameter": null
+        },
+        {
+          "sub_task": "把下周五的晚餐提醒改成午餐",
+          "intents": [
+            "USER_REMINDER_MODIFY"
+          ],
+          "parameter": null
+        }
+      ]
+    },
+    "done": false
+  }
+}
+2025-08-07 21:01:53,877 - INFO -     [PARAM] 更新参数状态
+2025-08-07 21:01:55,915 - INFO -   [RAW] event: intent_parameter
+2025-08-07 21:01:55,915 - INFO -   [PARSED & PRETTY] {
+  "code": 0,
+  "message": "success",
+  "data": {
+    "current_beijing_time": "2025-08-07 21:01:55 Thursday",
+    "parameter": {
+      "history": [
+        "我要明天早上八点去晨跑"
+      ],
+      "chosen_sub_task": 0,
+      "finished_sub_task": -1,
+      "intent_params": {
+        "intents": [
+          {
+            "USER_REMINDER_REQUEST": {
+              "sub_task": "我要明天早上八点去晨跑",
+              "behavior": "晨跑",
+              "reminder_time_range": "2025-08-08 08:00:00 to 2025-08-08 08:00:59",
+              "start_time": "2025-08-08 08:00:00",
+              "end_time": "2025-08-08 08:00:59"
+            }
+          },
+          {
+            "USER_REMINDER_MODIFY": {
+              "sub_task": "把下周五的晚餐提醒改成午餐",
+              "ori_behavior": "晚餐",
+              "ori_time_range": "2025-08-15 00:00:00 to 2025-08-15 23:59:59",
+              "ori_start_time": "2025-08-15 00:00:00",
+              "ori_end_time": "2025-08-15 23:59:59"
+            }
+          }
+        ],
+        "is_follow_up": false,
+        "reason": "当前输入包含了两个独立的、全新的指令：一个创建提醒，一个修改日程。",
+        "relationship_type": "NOT_FOLLOW_UP"
+      },
+      "sub_tasks": [
+        {
+          "sub_task": "我要明天早上八点去晨跑",
+          "intents": [
+            "USER_REMINDER_REQUEST"
+          ],
+          "parameter": {
+            "UserReminder": {
+              "behavior": "去晨跑",
+              "reminder_start_time": "2025-08-08 08:00:00",
+              "reminder_end_time": "2025-08-08 09:00:00",
+              "reminder_time_range": "2025-08-08 08:00:00 to 2025-08-08 09:00:00",
+              "reminder_theme": "有氧运动",
+              "reminder_main_theme": "运动健身",
+              "reminder_repeat": "不重复",
+              "reminder_type": "Habit",
+              "is_important": false,
+              "is_time_fuzzy": false,
+              "reminder_time": null
+            }
+          }
+        },
+        {
+          "sub_task": "把下周五的晚餐提醒改成午餐",
+          "intents": [
+            "USER_REMINDER_MODIFY"
+          ],
+          "parameter": {
+            "UserReminderModify": {
+              "ori_behavior": "晚餐",
+              "new_behavior": "午餐",
+              "ori_start_time": "2025-08-15 18:00:00",
+              "ori_end_time": "2025-08-15 19:00:00",
+              "new_start_time": "2025-08-16 12:00:00",
+              "new_end_time": "2025-08-16 18:00:00",
+              "ori_time_range": "2025-08-15 18:00:00 to 2025-08-15 19:00:00",
+              "new_time_range": "2025-08-16 12:00:00 to 2025-08-16 18:00:00",
+              "ori_reminder_theme": "饮食打卡",
+              "new_reminder_theme": "饮食打卡",
+              "ori_reminder_main_theme": "饮食管理",
+              "new_reminder_main_theme": "饮食管理",
+              "ori_is_important": null,
+              "new_is_important": null,
+              "ori_reminder_repeat": "不重复",
+              "new_reminder_repeat": "不重复"
+            }
+          }
+        }
+      ]
+    },
+    "done": true
+  }
+}
+2025-08-07 21:01:55,915 - INFO -     [PARAM] 更新参数状态
+2025-08-07 21:01:55,915 - INFO - ==================================================
+
+2025-08-07 21:01:55,915 - INFO - ==================================================
+2025-08-07 21:01:55,915 - INFO - 发送请求到: http://192.168.1.102:45675/user-intent/unified-stream
+2025-08-07 21:01:55,916 - INFO - Payload:
+{
+  "user_input": "晨跑的提醒帮我设置为每周重复。",
+  "prev_parameter": {
+    "history": [
+      "我要明天早上八点去晨跑"
+    ],
+    "chosen_sub_task": 0,
+    "finished_sub_task": -1,
+    "intent_params": {
+      "intents": [
+        {
+          "USER_REMINDER_REQUEST": {
+            "sub_task": "我要明天早上八点去晨跑",
+            "behavior": "晨跑",
+            "reminder_time_range": "2025-08-08 08:00:00 to 2025-08-08 08:00:59",
+            "start_time": "2025-08-08 08:00:00",
+            "end_time": "2025-08-08 08:00:59"
+          }
+        },
+        {
+          "USER_REMINDER_MODIFY": {
+            "sub_task": "把下周五的晚餐提醒改成午餐",
+            "ori_behavior": "晚餐",
+            "ori_time_range": "2025-08-15 00:00:00 to 2025-08-15 23:59:59",
+            "ori_start_time": "2025-08-15 00:00:00",
+            "ori_end_time": "2025-08-15 23:59:59"
+          }
+        }
+      ],
+      "is_follow_up": false,
+      "reason": "当前输入包含了两个独立的、全新的指令：一个创建提醒，一个修改日程。",
+      "relationship_type": "NOT_FOLLOW_UP"
+    },
+    "sub_tasks": [
+      {
+        "sub_task": "我要明天早上八点去晨跑",
+        "intents": [
+          "USER_REMINDER_REQUEST"
+        ],
+        "parameter": {
+          "UserReminder": {
+            "behavior": "去晨跑",
+            "reminder_start_time": "2025-08-08 08:00:00",
+            "reminder_end_time": "2025-08-08 09:00:00",
+            "reminder_time_range": "2025-08-08 08:00:00 to 2025-08-08 09:00:00",
+            "reminder_theme": "有氧运动",
+            "reminder_main_theme": "运动健身",
+            "reminder_repeat": "不重复",
+            "reminder_type": "Habit",
+            "is_important": false,
+            "is_time_fuzzy": false,
+            "reminder_time": null
+          }
+        }
+      },
+      {
+        "sub_task": "把下周五的晚餐提醒改成午餐",
+        "intents": [
+          "USER_REMINDER_MODIFY"
+        ],
+        "parameter": {
+          "UserReminderModify": {
+            "ori_behavior": "晚餐",
+            "new_behavior": "午餐",
+            "ori_start_time": "2025-08-15 18:00:00",
+            "ori_end_time": "2025-08-15 19:00:00",
+            "new_start_time": "2025-08-16 12:00:00",
+            "new_end_time": "2025-08-16 18:00:00",
+            "ori_time_range": "2025-08-15 18:00:00 to 2025-08-15 19:00:00",
+            "new_time_range": "2025-08-16 12:00:00 to 2025-08-16 18:00:00",
+            "ori_reminder_theme": "饮食打卡",
+            "new_reminder_theme": "饮食打卡",
+            "ori_reminder_main_theme": "饮食管理",
+            "new_reminder_main_theme": "饮食管理",
+            "ori_is_important": null,
+            "new_is_important": null,
+            "ori_reminder_repeat": "不重复",
+            "new_reminder_repeat": "不重复"
+          }
+        }
+      }
+    ]
+  },
+  "last_success": [
+    true,
+    false
+  ]
+}
+2025-08-07 21:01:55,919 - INFO - --------------------------------------------------
+2025-08-07 21:01:55,922 - INFO - 开始接收SSE流式响应:
+2025-08-07 21:01:57,720 - INFO -   [RAW] event: intent
+2025-08-07 21:01:57,720 - INFO -   [PARSED & PRETTY] {
+  "code": 0,
+  "message": "success",
+  "data": {
+    "current_beijing_time": "2025-08-07 21:01:57 Thursday",
+    "parameter": {
+      "history": [
+        "我要明天早上八点去晨跑",
+        "晨跑的提醒帮我设置为每周重复。"
+      ],
+      "chosen_sub_task": 0,
+      "finished_sub_task": -1,
+      "intent_params": {
+        "intents": [
+          {
+            "USER_REMINDER_MODIFY": {
+              "sub_task": "晨跑的提醒帮我设置为每周重复。",
+              "ori_behavior": "去晨跑",
+              "ori_time_range": "2025-08-08 08:00:00 to 2025-08-08 09:00:00",
+              "ori_start_time": "2025-08-08 08:00:00",
+              "ori_end_time": "2025-08-08 09:00:00"
+            }
+          }
+        ],
+        "is_follow_up": true,
+        "reason": "当前输入是对上一轮成功创建的提醒进行修改，属于对已有提醒的修正。",
+        "relationship_type": "CORRECTION"
+      },
+      "sub_tasks": []
+    },
+    "done": false
+  }
+}
+2025-08-07 21:01:57,720 - INFO -     [PARAM] 更新参数状态
+2025-08-07 21:01:58,661 - INFO -   [RAW] event: intent_parameter
+2025-08-07 21:01:58,661 - INFO -   [PARSED & PRETTY] {
+  "code": 0,
+  "message": "success",
+  "data": {
+    "current_beijing_time": "2025-08-07 21:01:58 Thursday",
+    "parameter": {
+      "history": [
+        "我要明天早上八点去晨跑",
+        "晨跑的提醒帮我设置为每周重复。"
+      ],
+      "chosen_sub_task": 0,
+      "finished_sub_task": -1,
+      "intent_params": {
+        "intents": [
+          {
+            "USER_REMINDER_MODIFY": {
+              "sub_task": "晨跑的提醒帮我设置为每周重复。",
+              "ori_behavior": "去晨跑",
+              "ori_time_range": "2025-08-08 08:00:00 to 2025-08-08 09:00:00",
+              "ori_start_time": "2025-08-08 08:00:00",
+              "ori_end_time": "2025-08-08 09:00:00"
+            }
+          }
+        ],
+        "is_follow_up": true,
+        "reason": "当前输入是对上一轮成功创建的提醒进行修改，属于对已有提醒的修正。",
+        "relationship_type": "CORRECTION"
+      },
+      "sub_tasks": [
+        {
+          "sub_task": "晨跑的提醒帮我设置为每周重复。",
+          "intents": [
+            "USER_REMINDER_REQUEST"
+          ],
+          "parameter": {
+            "UserReminder": {
+              "behavior": "晨跑",
+              "reminder_start_time": "2025-08-08 08:00:00",
+              "reminder_end_time": "2025-08-08 09:00:00",
+              "reminder_time_range": "2025-08-08 08:00:00 to 2025-08-08 09:00:00",
+              "reminder_theme": "有氧运动",
+              "reminder_main_theme": "运动健身",
+              "reminder_repeat": "每周",
+              "reminder_type": "Habit",
+              "is_important": false,
+              "is_time_fuzzy": null,
+              "reminder_time": null
+            }
+          }
+        }
+      ]
+    },
+    "done": true
+  }
+}
+2025-08-07 21:01:58,661 - INFO -     [PARAM] 更新参数状态
+2025-08-07 21:01:58,661 - INFO - ==================================================
+
+2025-08-07 21:01:58,661 - INFO - ==================================================
+2025-08-07 21:01:58,661 - INFO - 发送请求到: http://192.168.1.102:45675/user-intent/unified-stream
+2025-08-07 21:01:58,661 - INFO - Payload:
+{
+  "user_input": "午餐的提醒改成今天晚上六点。",
+  "prev_parameter": {
+    "history": [
+      "我要明天早上八点去晨跑",
+      "晨跑的提醒帮我设置为每周重复。"
+    ],
+    "chosen_sub_task": 0,
+    "finished_sub_task": -1,
+    "intent_params": {
+      "intents": [
+        {
+          "USER_REMINDER_MODIFY": {
+            "sub_task": "晨跑的提醒帮我设置为每周重复。",
+            "ori_behavior": "去晨跑",
+            "ori_time_range": "2025-08-08 08:00:00 to 2025-08-08 09:00:00",
+            "ori_start_time": "2025-08-08 08:00:00",
+            "ori_end_time": "2025-08-08 09:00:00"
+          }
+        }
+      ],
+      "is_follow_up": true,
+      "reason": "当前输入是对上一轮成功创建的提醒进行修改，属于对已有提醒的修正。",
+      "relationship_type": "CORRECTION"
+    },
+    "sub_tasks": [
+      {
+        "sub_task": "晨跑的提醒帮我设置为每周重复。",
+        "intents": [
+          "USER_REMINDER_REQUEST"
+        ],
+        "parameter": {
+          "UserReminder": {
+            "behavior": "晨跑",
+            "reminder_start_time": "2025-08-08 08:00:00",
+            "reminder_end_time": "2025-08-08 09:00:00",
+            "reminder_time_range": "2025-08-08 08:00:00 to 2025-08-08 09:00:00",
+            "reminder_theme": "有氧运动",
+            "reminder_main_theme": "运动健身",
+            "reminder_repeat": "每周",
+            "reminder_type": "Habit",
+            "is_important": false,
+            "is_time_fuzzy": null,
+            "reminder_time": null
+          }
+        }
+      }
+    ]
+  },
+  "last_success": [
+    true
+  ]
+}
+2025-08-07 21:01:58,661 - INFO - --------------------------------------------------
+2025-08-07 21:01:58,665 - INFO - 开始接收SSE流式响应:
+2025-08-07 21:02:00,997 - INFO -   [RAW] event: intent
+2025-08-07 21:02:00,997 - INFO -   [PARSED & PRETTY] {
+  "code": 0,
+  "message": "success",
+  "data": {
+    "current_beijing_time": "2025-08-07 21:02:00 Thursday",
+    "parameter": {
+      "history": [
+        "我要明天早上八点去晨跑",
+        "晨跑的提醒帮我设置为每周重复。",
+        "午餐的提醒改成今天晚上六点。"
+      ],
+      "chosen_sub_task": 0,
+      "finished_sub_task": -1,
+      "intent_params": {
+        "intents": [
+          {
+            "USER_REMINDER_MODIFY": {
+              "sub_task": "午餐的提醒改成今天晚上六点。",
+              "ori_behavior": "午餐",
+              "ori_time_range": "None",
+              "ori_start_time": null,
+              "ori_end_time": null
+            }
+          }
+        ],
+        "is_follow_up": true,
+        "reason": "当前输入的核心指令'午餐的提醒改成今天晚上六点'是一个无法独立执行的片段，它在语义上强依赖于上一轮的提醒任务，是对其时间的修正。",
+        "relationship_type": "CORRECTION"
+      },
+      "sub_tasks": []
+    },
+    "done": false
+  }
+}
+2025-08-07 21:02:00,997 - INFO -     [PARAM] 更新参数状态
+2025-08-07 21:02:02,596 - INFO -   [RAW] event: intent_parameter
+2025-08-07 21:02:02,596 - INFO -   [PARSED & PRETTY] {
+  "code": 0,
+  "message": "success",
+  "data": {
+    "current_beijing_time": "2025-08-07 21:02:02 Thursday",
+    "parameter": {
+      "history": [
+        "我要明天早上八点去晨跑",
+        "晨跑的提醒帮我设置为每周重复。",
+        "午餐的提醒改成今天晚上六点。"
+      ],
+      "chosen_sub_task": 0,
+      "finished_sub_task": -1,
+      "intent_params": {
+        "intents": [
+          {
+            "USER_REMINDER_MODIFY": {
+              "sub_task": "午餐的提醒改成今天晚上六点。",
+              "ori_behavior": "午餐",
+              "ori_time_range": "None",
+              "ori_start_time": null,
+              "ori_end_time": null
+            }
+          }
+        ],
+        "is_follow_up": true,
+        "reason": "当前输入的核心指令'午餐的提醒改成今天晚上六点'是一个无法独立执行的片段，它在语义上强依赖于上一轮的提醒任务，是对其时间的修正。",
+        "relationship_type": "CORRECTION"
+      },
+      "sub_tasks": [
+        {
+          "sub_task": "午餐的提醒改成今天晚上六点。",
+          "intents": [
+            "USER_REMINDER_REQUEST"
+          ],
+          "parameter": {
+            "UserReminder": {
+              "behavior": "去晨跑",
+              "reminder_start_time": "2025-08-07 18:00:00",
+              "reminder_end_time": "2025-08-07 19:00:00",
+              "reminder_time_range": "2025-08-07 18:00:00 to 2025-08-07 19:00:00",
+              "reminder_theme": "饮食打卡",
+              "reminder_main_theme": "运动健身",
+              "reminder_repeat": "不重复",
+              "reminder_type": "Event",
+              "is_important": false,
+              "is_time_fuzzy": false,
+              "reminder_time": null
+            }
+          }
+        }
+      ]
+    },
+    "done": true
+  }
+}
+2025-08-07 21:02:02,596 - INFO -     [PARAM] 更新参数状态
+2025-08-07 21:02:02,596 - INFO - ==================================================
+
+2025-08-07 21:02:02,596 - INFO - 
+#################### 开始执行测试用例 2 ####################
+2025-08-07 21:02:02,596 - INFO - ==================================================
+2025-08-07 21:02:02,596 - INFO - 发送请求到: http://192.168.1.102:45675/user-intent/unified-stream
+2025-08-07 21:02:02,596 - INFO - Payload:
+{
+  "user_input": "我要去散步，散完步去看电影。"
+}
+2025-08-07 21:02:02,596 - INFO - --------------------------------------------------
+2025-08-07 21:02:02,611 - INFO - 开始接收SSE流式响应:
+2025-08-07 21:02:04,945 - INFO -   [RAW] event: intent
+2025-08-07 21:02:04,946 - INFO -   [PARSED & PRETTY] {
+  "code": 0,
+  "message": "success",
+  "data": {
+    "current_beijing_time": "2025-08-07 21:02:04 Thursday",
+    "parameter": {
+      "history": [
+        "我要去散步"
+      ],
+      "chosen_sub_task": 0,
+      "finished_sub_task": -1,
+      "intent_params": {
+        "intents": [
+          {
+            "USER_REMINDER_PENDING": {
+              "sub_task": "我要去散步",
+              "behavior": "散步",
+              "reminder_time_range": "None",
+              "start_time": null,
+              "end_time": null
+            }
+          },
+          {
+            "USER_REMINDER_PENDING": {
+              "sub_task": "散完步去看电影",
+              "behavior": "看电影",
+              "reminder_time_range": "None",
+              "start_time": null,
+              "end_time": null
+            }
+          }
+        ],
+        "is_follow_up": false,
+        "reason": "当前输入包含了两个独立的、全新的指令：一个散步计划，一个看电影计划。",
+        "relationship_type": "NOT_FOLLOW_UP"
+      },
+      "sub_tasks": [
+        {
+          "sub_task": "我要去散步",
+          "intents": [
+            "USER_REMINDER_PENDING"
+          ],
+          "parameter": null
+        },
+        {
+          "sub_task": "散完步去看电影",
+          "intents": [
+            "USER_REMINDER_PENDING"
+          ],
+          "parameter": null
+        }
+      ]
+    },
+    "done": false
+  }
+}
+2025-08-07 21:02:04,946 - INFO -     [PARAM] 更新参数状态
+2025-08-07 21:02:04,986 - INFO -   [RAW] event: intent_parameter
+2025-08-07 21:02:04,986 - INFO -   [PARSED & PRETTY] {
+  "code": 0,
+  "message": "success",
+  "data": {
+    "current_beijing_time": "2025-08-07 21:02:04 Thursday",
+    "parameter": {
+      "history": [
+        "我要去散步"
+      ],
+      "chosen_sub_task": 0,
+      "finished_sub_task": -1,
+      "intent_params": {
+        "intents": [
+          {
+            "USER_REMINDER_PENDING": {
+              "sub_task": "我要去散步",
+              "behavior": "散步",
+              "reminder_time_range": "None",
+              "start_time": null,
+              "end_time": null
+            }
+          },
+          {
+            "USER_REMINDER_PENDING": {
+              "sub_task": "散完步去看电影",
+              "behavior": "看电影",
+              "reminder_time_range": "None",
+              "start_time": null,
+              "end_time": null
+            }
+          }
+        ],
+        "is_follow_up": false,
+        "reason": "当前输入包含了两个独立的、全新的指令：一个散步计划，一个看电影计划。",
+        "relationship_type": "NOT_FOLLOW_UP"
+      },
+      "sub_tasks": [
+        {
+          "sub_task": "我要去散步",
+          "intents": [
+            "USER_REMINDER_PENDING"
+          ],
+          "parameter": null
+        },
+        {
+          "sub_task": "散完步去看电影",
+          "intents": [
+            "USER_REMINDER_PENDING"
+          ],
+          "parameter": null
+        }
+      ]
+    },
+    "done": true
+  }
+}
+2025-08-07 21:02:04,986 - INFO -     [PARAM] 更新参数状态
+2025-08-07 21:02:04,986 - INFO - ==================================================
+
+2025-08-07 21:02:04,986 - INFO - ==================================================
+2025-08-07 21:02:04,986 - INFO - 发送请求到: http://192.168.1.102:45675/user-intent/unified-stream
+2025-08-07 21:02:04,987 - INFO - Payload:
+{
+  "user_input": "散步的时间是明天下午。",
+  "prev_parameter": {
+    "history": [
+      "我要去散步"
+    ],
+    "chosen_sub_task": 0,
+    "finished_sub_task": -1,
+    "intent_params": {
+      "intents": [
+        {
+          "USER_REMINDER_PENDING": {
+            "sub_task": "我要去散步",
+            "behavior": "散步",
+            "reminder_time_range": "None",
+            "start_time": null,
+            "end_time": null
+          }
+        },
+        {
+          "USER_REMINDER_PENDING": {
+            "sub_task": "散完步去看电影",
+            "behavior": "看电影",
+            "reminder_time_range": "None",
+            "start_time": null,
+            "end_time": null
+          }
+        }
+      ],
+      "is_follow_up": false,
+      "reason": "当前输入包含了两个独立的、全新的指令：一个散步计划，一个看电影计划。",
+      "relationship_type": "NOT_FOLLOW_UP"
+    },
+    "sub_tasks": [
+      {
+        "sub_task": "我要去散步",
+        "intents": [
+          "USER_REMINDER_PENDING"
+        ],
+        "parameter": null
+      },
+      {
+        "sub_task": "散完步去看电影",
+        "intents": [
+          "USER_REMINDER_PENDING"
+        ],
+        "parameter": null
+      }
+    ]
+  },
+  "last_success": [
+    true,
+    false
+  ]
+}
+2025-08-07 21:02:04,987 - INFO - --------------------------------------------------
+2025-08-07 21:02:05,001 - INFO - 开始接收SSE流式响应:
+2025-08-07 21:02:06,617 - INFO -   [RAW] event: intent
+2025-08-07 21:02:06,618 - INFO -   [PARSED & PRETTY] {
+  "code": 0,
+  "message": "success",
+  "data": {
+    "current_beijing_time": "2025-08-07 21:02:06 Thursday",
+    "parameter": {
+      "history": [
+        "我要去散步",
+        "散步的时间是明天下午。"
+      ],
+      "chosen_sub_task": 0,
+      "finished_sub_task": -1,
+      "intent_params": {
+        "intents": [
+          {
+            "USER_REMINDER_PENDING": {
+              "sub_task": "散步的时间是明天下午。",
+              "behavior": "散步",
+              "reminder_time_range": "2025-08-08 12:00:00 to 2025-08-08 18:00:00",
+              "start_time": null,
+              "end_time": null
+            }
+          }
+        ],
+        "is_follow_up": false,
+        "reason": "当前输入是一个全新的、包含未来计划的陈述，构成独立任务。",
+        "relationship_type": "NOT_FOLLOW_UP"
+      },
+      "sub_tasks": [
+        {
+          "sub_task": "散步的时间是明天下午。",
+          "intents": [
+            "USER_REMINDER_PENDING"
+          ],
+          "parameter": null
+        }
+      ]
+    },
+    "done": false
+  }
+}
+2025-08-07 21:02:06,618 - INFO -     [PARAM] 更新参数状态
+2025-08-07 21:02:06,657 - INFO -   [RAW] event: intent_parameter
+2025-08-07 21:02:06,658 - INFO -   [PARSED & PRETTY] {
+  "code": 0,
+  "message": "success",
+  "data": {
+    "current_beijing_time": "2025-08-07 21:02:06 Thursday",
+    "parameter": {
+      "history": [
+        "我要去散步",
+        "散步的时间是明天下午。"
+      ],
+      "chosen_sub_task": 0,
+      "finished_sub_task": -1,
+      "intent_params": {
+        "intents": [
+          {
+            "USER_REMINDER_PENDING": {
+              "sub_task": "散步的时间是明天下午。",
+              "behavior": "散步",
+              "reminder_time_range": "2025-08-08 12:00:00 to 2025-08-08 18:00:00",
+              "start_time": null,
+              "end_time": null
+            }
+          }
+        ],
+        "is_follow_up": false,
+        "reason": "当前输入是一个全新的、包含未来计划的陈述，构成独立任务。",
+        "relationship_type": "NOT_FOLLOW_UP"
+      },
+      "sub_tasks": [
+        {
+          "sub_task": "散步的时间是明天下午。",
+          "intents": [
+            "USER_REMINDER_PENDING"
+          ],
+          "parameter": null
+        }
+      ]
+    },
+    "done": true
+  }
+}
+2025-08-07 21:02:06,658 - INFO -     [PARAM] 更新参数状态
+2025-08-07 21:02:06,658 - INFO - ==================================================
+
+2025-08-07 21:02:06,658 - INFO - ==================================================
+2025-08-07 21:02:06,658 - INFO - 发送请求到: http://192.168.1.102:45675/user-intent/unified-stream
+2025-08-07 21:02:06,658 - INFO - Payload:
+{
+  "user_input": "明天下午的散步是去公园。",
+  "prev_parameter": {
+    "history": [
+      "我要去散步",
+      "散步的时间是明天下午。"
+    ],
+    "chosen_sub_task": 0,
+    "finished_sub_task": -1,
+    "intent_params": {
+      "intents": [
+        {
+          "USER_REMINDER_PENDING": {
+            "sub_task": "散步的时间是明天下午。",
+            "behavior": "散步",
+            "reminder_time_range": "2025-08-08 12:00:00 to 2025-08-08 18:00:00",
+            "start_time": null,
+            "end_time": null
+          }
+        }
+      ],
+      "is_follow_up": false,
+      "reason": "当前输入是一个全新的、包含未来计划的陈述，构成独立任务。",
+      "relationship_type": "NOT_FOLLOW_UP"
+    },
+    "sub_tasks": [
+      {
+        "sub_task": "散步的时间是明天下午。",
+        "intents": [
+          "USER_REMINDER_PENDING"
+        ],
+        "parameter": null
+      }
+    ]
+  },
+  "last_success": [
+    true
+  ]
+}
+2025-08-07 21:02:06,658 - INFO - --------------------------------------------------
+2025-08-07 21:02:06,674 - INFO - 开始接收SSE流式响应:
+2025-08-07 21:02:08,137 - INFO -   [RAW] event: intent
+2025-08-07 21:02:08,137 - INFO -   [PARSED & PRETTY] {
+  "code": 0,
+  "message": "success",
+  "data": {
+    "current_beijing_time": "2025-08-07 21:02:08 Thursday",
+    "parameter": {
+      "history": [
+        "明天下午的散步是去公园。"
+      ],
+      "chosen_sub_task": 0,
+      "finished_sub_task": -1,
+      "intent_params": {
+        "intents": [
+          {
+            "USER_REMINDER_PENDING": {
+              "sub_task": "明天下午的散步是去公园。",
+              "behavior": "散步",
+              "reminder_time_range": "2025-08-08 12:00:00 to 2025-08-08 18:00:00",
+              "start_time": null,
+              "end_time": null
+            }
+          }
+        ],
+        "is_follow_up": false,
+        "reason": "当前输入是一个全新的、完整的陈述计划。",
+        "relationship_type": "NOT_FOLLOW_UP"
+      },
+      "sub_tasks": [
+        {
+          "sub_task": "明天下午的散步是去公园。",
+          "intents": [
+            "USER_REMINDER_PENDING"
+          ],
+          "parameter": null
+        }
+      ]
+    },
+    "done": false
+  }
+}
+2025-08-07 21:02:08,137 - INFO -     [PARAM] 更新参数状态
+2025-08-07 21:02:08,183 - INFO -   [RAW] event: intent_parameter
+2025-08-07 21:02:08,183 - INFO -   [PARSED & PRETTY] {
+  "code": 0,
+  "message": "success",
+  "data": {
+    "current_beijing_time": "2025-08-07 21:02:08 Thursday",
+    "parameter": {
+      "history": [
+        "明天下午的散步是去公园。"
+      ],
+      "chosen_sub_task": 0,
+      "finished_sub_task": -1,
+      "intent_params": {
+        "intents": [
+          {
+            "USER_REMINDER_PENDING": {
+              "sub_task": "明天下午的散步是去公园。",
+              "behavior": "散步",
+              "reminder_time_range": "2025-08-08 12:00:00 to 2025-08-08 18:00:00",
+              "start_time": null,
+              "end_time": null
+            }
+          }
+        ],
+        "is_follow_up": false,
+        "reason": "当前输入是一个全新的、完整的陈述计划。",
+        "relationship_type": "NOT_FOLLOW_UP"
+      },
+      "sub_tasks": [
+        {
+          "sub_task": "明天下午的散步是去公园。",
+          "intents": [
+            "USER_REMINDER_PENDING"
+          ],
+          "parameter": null
+        }
+      ]
+    },
+    "done": true
+  }
+}
+2025-08-07 21:02:08,183 - INFO -     [PARAM] 更新参数状态
+2025-08-07 21:02:08,183 - INFO - ==================================================
+
+2025-08-07 21:02:08,184 - INFO - 
+#################### 开始执行测试用例 3 ####################
+2025-08-07 21:02:08,184 - INFO - ==================================================
+2025-08-07 21:02:08,184 - INFO - 发送请求到: http://192.168.1.102:45675/user-intent/unified-stream
+2025-08-07 21:02:08,184 - INFO - Payload:
+{
+  "user_input": "提醒我明早9点要开会，今晚10点前要完成报告。"
+}
+2025-08-07 21:02:08,184 - INFO - --------------------------------------------------
+2025-08-07 21:02:08,189 - INFO - 开始接收SSE流式响应:
+2025-08-07 21:02:10,071 - INFO -   [RAW] event: intent
+2025-08-07 21:02:10,072 - INFO -   [PARSED & PRETTY] {
+  "code": 0,
+  "message": "success",
+  "data": {
+    "current_beijing_time": "2025-08-07 21:02:10 Thursday",
+    "parameter": {
+      "history": [
+        "提醒我明早9点要开会"
+      ],
+      "chosen_sub_task": 0,
+      "finished_sub_task": -1,
+      "intent_params": {
+        "intents": [
+          {
+            "USER_REMINDER_REQUEST": {
+              "sub_task": "提醒我明早9点要开会",
+              "behavior": "开会",
+              "reminder_time_range": "2025-08-08 09:00:00 to 2025-08-08 09:00:59",
+              "start_time": "2025-08-08 09:00:00",
+              "end_time": "2025-08-08 09:00:59"
+            }
+          },
+          {
+            "USER_REMINDER_REQUEST": {
+              "sub_task": "提醒我今晚10点前要完成报告",
+              "behavior": "完成报告",
+              "reminder_time_range": "2025-08-07 22:00:00 to 2025-08-07 22:00:59",
+              "start_time": "2025-08-07 22:00:00",
+              "end_time": "2025-08-07 22:00:59"
+            }
+          }
+        ],
+        "is_follow_up": false,
+        "reason": "当前输入包含两个独立的提醒指令，均为自包含的功能性任务。",
+        "relationship_type": "NOT_FOLLOW_UP"
+      },
+      "sub_tasks": [
+        {
+          "sub_task": "提醒我明早9点要开会",
+          "intents": [
+            "USER_REMINDER_REQUEST"
+          ],
+          "parameter": null
+        },
+        {
+          "sub_task": "提醒我今晚10点前要完成报告",
+          "intents": [
+            "USER_REMINDER_REQUEST"
+          ],
+          "parameter": null
+        }
+      ]
+    },
+    "done": false
+  }
+}
+2025-08-07 21:02:10,072 - INFO -     [PARAM] 更新参数状态
+2025-08-07 21:02:11,451 - INFO -   [RAW] event: intent_parameter
+2025-08-07 21:02:11,451 - INFO -   [PARSED & PRETTY] {
+  "code": 0,
+  "message": "success",
+  "data": {
+    "current_beijing_time": "2025-08-07 21:02:11 Thursday",
+    "parameter": {
+      "history": [
+        "提醒我明早9点要开会"
+      ],
+      "chosen_sub_task": 0,
+      "finished_sub_task": -1,
+      "intent_params": {
+        "intents": [
+          {
+            "USER_REMINDER_REQUEST": {
+              "sub_task": "提醒我明早9点要开会",
+              "behavior": "开会",
+              "reminder_time_range": "2025-08-08 09:00:00 to 2025-08-08 09:00:59",
+              "start_time": "2025-08-08 09:00:00",
+              "end_time": "2025-08-08 09:00:59"
+            }
+          },
+          {
+            "USER_REMINDER_REQUEST": {
+              "sub_task": "提醒我今晚10点前要完成报告",
+              "behavior": "完成报告",
+              "reminder_time_range": "2025-08-07 22:00:00 to 2025-08-07 22:00:59",
+              "start_time": "2025-08-07 22:00:00",
+              "end_time": "2025-08-07 22:00:59"
+            }
+          }
+        ],
+        "is_follow_up": false,
+        "reason": "当前输入包含两个独立的提醒指令，均为自包含的功能性任务。",
+        "relationship_type": "NOT_FOLLOW_UP"
+      },
+      "sub_tasks": [
+        {
+          "sub_task": "提醒我明早9点要开会",
+          "intents": [
+            "USER_REMINDER_REQUEST"
+          ],
+          "parameter": {
+            "UserReminder": {
+              "behavior": "开会",
+              "reminder_start_time": "2025-08-08 09:00:00",
+              "reminder_end_time": "2025-08-08 10:00:00",
+              "reminder_time_range": "2025-08-08 09:00:00 to 2025-08-08 10:00:00",
+              "reminder_theme": "会议安排",
+              "reminder_main_theme": "职业事务",
+              "reminder_repeat": "不重复",
+              "reminder_type": "Event",
+              "is_important": false,
+              "is_time_fuzzy": false,
+              "reminder_time": null
+            }
+          }
+        },
+        {
+          "sub_task": "提醒我今晚10点前要完成报告",
+          "intents": [
+            "USER_REMINDER_REQUEST"
+          ],
+          "parameter": {
+            "UserReminder": {
+              "behavior": "完成报告",
+              "reminder_start_time": null,
+              "reminder_end_time": null,
+              "reminder_time_range": null,
+              "reminder_theme": "项目交付",
+              "reminder_main_theme": "职业事务",
+              "reminder_repeat": "不重复",
+              "reminder_type": "Event",
+              "is_important": false,
+              "is_time_fuzzy": false,
+              "reminder_time": null
+            }
+          }
+        }
+      ]
+    },
+    "done": true
+  }
+}
+2025-08-07 21:02:11,451 - INFO -     [PARAM] 更新参数状态
+2025-08-07 21:02:11,452 - INFO - ==================================================
+
+2025-08-07 21:02:11,452 - INFO - ==================================================
+2025-08-07 21:02:11,452 - INFO - 发送请求到: http://192.168.1.102:45675/user-intent/unified-stream
+2025-08-07 21:02:11,452 - INFO - Payload:
+{
+  "user_input": "完成报告的提醒帮我设为重要。",
+  "prev_parameter": {
+    "history": [
+      "提醒我明早9点要开会"
+    ],
+    "chosen_sub_task": 0,
+    "finished_sub_task": -1,
+    "intent_params": {
+      "intents": [
+        {
+          "USER_REMINDER_REQUEST": {
+            "sub_task": "提醒我明早9点要开会",
+            "behavior": "开会",
+            "reminder_time_range": "2025-08-08 09:00:00 to 2025-08-08 09:00:59",
+            "start_time": "2025-08-08 09:00:00",
+            "end_time": "2025-08-08 09:00:59"
+          }
+        },
+        {
+          "USER_REMINDER_REQUEST": {
+            "sub_task": "提醒我今晚10点前要完成报告",
+            "behavior": "完成报告",
+            "reminder_time_range": "2025-08-07 22:00:00 to 2025-08-07 22:00:59",
+            "start_time": "2025-08-07 22:00:00",
+            "end_time": "2025-08-07 22:00:59"
+          }
+        }
+      ],
+      "is_follow_up": false,
+      "reason": "当前输入包含两个独立的提醒指令，均为自包含的功能性任务。",
+      "relationship_type": "NOT_FOLLOW_UP"
+    },
+    "sub_tasks": [
+      {
+        "sub_task": "提醒我明早9点要开会",
+        "intents": [
+          "USER_REMINDER_REQUEST"
+        ],
+        "parameter": {
+          "UserReminder": {
+            "behavior": "开会",
+            "reminder_start_time": "2025-08-08 09:00:00",
+            "reminder_end_time": "2025-08-08 10:00:00",
+            "reminder_time_range": "2025-08-08 09:00:00 to 2025-08-08 10:00:00",
+            "reminder_theme": "会议安排",
+            "reminder_main_theme": "职业事务",
+            "reminder_repeat": "不重复",
+            "reminder_type": "Event",
+            "is_important": false,
+            "is_time_fuzzy": false,
+            "reminder_time": null
+          }
+        }
+      },
+      {
+        "sub_task": "提醒我今晚10点前要完成报告",
+        "intents": [
+          "USER_REMINDER_REQUEST"
+        ],
+        "parameter": {
+          "UserReminder": {
+            "behavior": "完成报告",
+            "reminder_start_time": null,
+            "reminder_end_time": null,
+            "reminder_time_range": null,
+            "reminder_theme": "项目交付",
+            "reminder_main_theme": "职业事务",
+            "reminder_repeat": "不重复",
+            "reminder_type": "Event",
+            "is_important": false,
+            "is_time_fuzzy": false,
+            "reminder_time": null
+          }
+        }
+      }
+    ]
+  },
+  "last_success": [
+    true,
+    false
+  ]
+}
+2025-08-07 21:02:11,455 - INFO - --------------------------------------------------
+2025-08-07 21:02:11,470 - INFO - 开始接收SSE流式响应:
+2025-08-07 21:02:13,560 - INFO -   [RAW] event: intent
+2025-08-07 21:02:13,560 - INFO -   [PARSED & PRETTY] {
+  "code": 0,
+  "message": "success",
+  "data": {
+    "current_beijing_time": "2025-08-07 21:02:13 Thursday",
+    "parameter": {
+      "history": [
+        "提醒我明早9点要开会",
+        "完成报告的提醒帮我设为重要"
+      ],
+      "chosen_sub_task": 0,
+      "finished_sub_task": -1,
+      "intent_params": {
+        "intents": [
+          {
+            "USER_REMINDER_MODIFY": {
+              "sub_task": "完成报告的提醒帮我设为重要",
+              "ori_behavior": "完成报告",
+              "ori_time_range": "None",
+              "ori_start_time": null,
+              "ori_end_time": null
+            }
+          }
+        ],
+        "is_follow_up": false,
+        "reason": "当前输入是一个新的、完整的修改提醒指令。",
+        "relationship_type": "NOT_FOLLOW_UP"
+      },
+      "sub_tasks": [
+        {
+          "sub_task": "完成报告的提醒帮我设为重要",
+          "intents": [
+            "USER_REMINDER_MODIFY"
+          ],
+          "parameter": null
+        }
+      ]
+    },
+    "done": false
+  }
+}
+2025-08-07 21:02:13,560 - INFO -     [PARAM] 更新参数状态
+2025-08-07 21:02:15,072 - INFO -   [RAW] event: intent_parameter
+2025-08-07 21:02:15,072 - INFO -   [PARSED & PRETTY] {
+  "code": 0,
+  "message": "success",
+  "data": {
+    "current_beijing_time": "2025-08-07 21:02:15 Thursday",
+    "parameter": {
+      "history": [
+        "提醒我明早9点要开会",
+        "完成报告的提醒帮我设为重要"
+      ],
+      "chosen_sub_task": 0,
+      "finished_sub_task": -1,
+      "intent_params": {
+        "intents": [
+          {
+            "USER_REMINDER_MODIFY": {
+              "sub_task": "完成报告的提醒帮我设为重要",
+              "ori_behavior": "完成报告",
+              "ori_time_range": "None",
+              "ori_start_time": null,
+              "ori_end_time": null
+            }
+          }
+        ],
+        "is_follow_up": false,
+        "reason": "当前输入是一个新的、完整的修改提醒指令。",
+        "relationship_type": "NOT_FOLLOW_UP"
+      },
+      "sub_tasks": [
+        {
+          "sub_task": "完成报告的提醒帮我设为重要",
+          "intents": [
+            "USER_REMINDER_MODIFY"
+          ],
+          "parameter": {
+            "UserReminderModify": {
+              "ori_behavior": "完成报告",
+              "new_behavior": "完成报告",
+              "ori_start_time": null,
+              "ori_end_time": null,
+              "new_start_time": null,
+              "new_end_time": null,
+              "ori_time_range": null,
+              "new_time_range": null,
+              "ori_reminder_theme": "作业/任务",
+              "new_reminder_theme": "作业/任务",
+              "ori_reminder_main_theme": "职业事务",
+              "new_reminder_main_theme": "职业事务",
+              "ori_is_important": null,
+              "new_is_important": true,
+              "ori_reminder_repeat": null,
+              "new_reminder_repeat": null
+            }
+          }
+        }
+      ]
+    },
+    "done": true
+  }
+}
+2025-08-07 21:02:15,072 - INFO -     [PARAM] 更新参数状态
+2025-08-07 21:02:15,072 - INFO - ==================================================
+
+2025-08-07 21:02:15,072 - INFO - ==================================================
+2025-08-07 21:02:15,072 - INFO - 发送请求到: http://192.168.1.102:45675/user-intent/unified-stream
+2025-08-07 21:02:15,072 - INFO - Payload:
+{
+  "user_input": "好的，谢谢。",
+  "prev_parameter": {
+    "history": [
+      "提醒我明早9点要开会",
+      "完成报告的提醒帮我设为重要"
+    ],
+    "chosen_sub_task": 0,
+    "finished_sub_task": -1,
+    "intent_params": {
+      "intents": [
+        {
+          "USER_REMINDER_MODIFY": {
+            "sub_task": "完成报告的提醒帮我设为重要",
+            "ori_behavior": "完成报告",
+            "ori_time_range": "None",
+            "ori_start_time": null,
+            "ori_end_time": null
+          }
+        }
+      ],
+      "is_follow_up": false,
+      "reason": "当前输入是一个新的、完整的修改提醒指令。",
+      "relationship_type": "NOT_FOLLOW_UP"
+    },
+    "sub_tasks": [
+      {
+        "sub_task": "完成报告的提醒帮我设为重要",
+        "intents": [
+          "USER_REMINDER_MODIFY"
+        ],
+        "parameter": {
+          "UserReminderModify": {
+            "ori_behavior": "完成报告",
+            "new_behavior": "完成报告",
+            "ori_start_time": null,
+            "ori_end_time": null,
+            "new_start_time": null,
+            "new_end_time": null,
+            "ori_time_range": null,
+            "new_time_range": null,
+            "ori_reminder_theme": "作业/任务",
+            "new_reminder_theme": "作业/任务",
+            "ori_reminder_main_theme": "职业事务",
+            "new_reminder_main_theme": "职业事务",
+            "ori_is_important": null,
+            "new_is_important": true,
+            "ori_reminder_repeat": null,
+            "new_reminder_repeat": null
+          }
+        }
+      }
+    ]
+  },
+  "last_success": [
+    true
+  ]
+}
+2025-08-07 21:02:15,072 - INFO - --------------------------------------------------
+2025-08-07 21:02:15,085 - INFO - 开始接收SSE流式响应:
